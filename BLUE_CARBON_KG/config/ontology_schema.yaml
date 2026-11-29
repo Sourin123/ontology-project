@@ -1,0 +1,103 @@
+base_iri: "http://purl.org/bluecarbon/ontology/"
+kg_base_iri: "http://purl.org/bluecarbon/kg/"
+
+external_prefixes:
+  prov: "http://www.w3.org/ns/prov#"
+  sosa: "http://www.w3.org/ns/sosa/"
+  ssn: "http://www.w3.org/ns/ssn/"
+  qudt: "http://qudt.org/schema/qudt/"
+  unit: "http://qudt.org/vocab/unit/"
+  geo: "http://www.opengis.net/ont/geosparql#"
+  dwc: "http://rs.tdwg.org/dwc/terms/"
+  dcterms: "http://purl.org/dc/terms/"
+  envo: "http://purl.obolibrary.org/obo/ENVO_"
+
+classes:
+  BlueCarbonEntity:
+    parent: owl:Thing
+    label: "Blue Carbon Entity"
+  Ecosystem:
+    parent: BlueCarbonEntity
+    subclasses:
+      - Mangrove
+      - SeagrassMeadow
+      - SaltMarsh
+      - CoastalWetland
+  CarbonPool:
+    parent: BlueCarbonEntity
+    subclasses:
+      - AboveGroundBiomass
+      - BelowGroundBiomass
+      - DeadOrganicMatter
+      - SoilOrganicCarbon
+  CarbonProcess:
+    parent: BlueCarbonEntity
+    subclasses:
+      - CarbonSequestration
+      - CarbonStorage
+      - CarbonBurial
+      - CarbonEmission
+  EnvironmentalFactor:
+    parent: BlueCarbonEntity
+    subclasses:
+      - Temperature
+      - Salinity
+      - SoilPH
+      - SedimentCharacteristics
+  ScientificObservation:
+    parent: BlueCarbonEntity
+    aligned_with: "sosa:Observation"
+  Measurement:
+    parent: BlueCarbonEntity
+    aligned_with: "qudt:QuantityValue"
+  MeasurementMethod:
+    parent: BlueCarbonEntity
+    aligned_with: "sosa:Procedure"
+  GeographicEntity:
+    parent: BlueCarbonEntity
+    aligned_with: "geo:Feature"
+  Species:
+    parent: BlueCarbonEntity
+  ResearchPaper:
+    parent: BlueCarbonEntity
+  Dataset:
+    parent: BlueCarbonEntity
+  ConservationActivity:
+    parent: BlueCarbonEntity
+  Sediment:
+    parent: BlueCarbonEntity
+  SoilProperty:
+    parent: BlueCarbonEntity
+
+object_properties:
+  - hasCarbonPool
+  - hasObservation
+  - locatedIn
+  - influencedBy
+  - measures
+  - usesMethod
+  - reportedIn
+  - concernsEcosystem
+  - hasSpecies
+  - performsProcess
+  - containsSediment
+  - supportedByEvidence
+
+datatype_properties:
+  - hasValue
+  - hasUnit
+  - hasNormalizedValue
+  - hasNormalizedUnit
+  - hasRawValue
+  - hasRawUnit
+  - hasDOI
+  - hasTitle
+  - hasLabel
+  - hasYear
+  - hasConfidence
+  - hasSamplingDepth
+  - hasStudyPeriod
+  - hasEvidenceText
+  - hasEpistemicStatus
+  - hasSection
+  - hasPageNumber

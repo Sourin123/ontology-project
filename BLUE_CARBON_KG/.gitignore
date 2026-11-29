@@ -1,0 +1,87 @@
+# ==============================================================================
+# Blue Carbon Knowledge Graph (.gitignore)
+# ==============================================================================
+
+# --- Python & Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+
+# --- Testing & Linters ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# --- Environment Variables & Credentials ---
+.env
+.env.local
+.env.*.local
+!.env.example
+*.key
+*.pem
+
+# --- SQLite Databases ---
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Runtime Literature, PDFs, Intermediate & KG Data ---
+# (Keep folder structure via .gitkeep; exclude downloaded PDFs and large artifacts)
+data/raw_papers/*
+!data/raw_papers/.gitkeep
+data/metadata/*
+!data/metadata/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/extracted/*
+!data/extracted/.gitkeep
+data/rdf/*
+!data/rdf/.gitkeep
+
+# --- Logs & Run Reports ---
+logs/*
+!logs/.gitkeep
+*.log
+
+# --- ML Model Caches & Checkpoints ---
+.cache/
+huggingface_cache/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+
+# --- Protégé / Temporary Files ---
+*.owl~
+*.ttl~
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# --- IDE & OS ---
+.vscode/
+.idea/
+*.sublime-*
+.DS_Store
+Thumbs.db
+desktop.ini

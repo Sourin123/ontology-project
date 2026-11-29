@@ -1,0 +1,42 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix bc: <http://purl.org/bluecarbon/ontology/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+bc:PublicationShape a sh:NodeShape ;
+    sh:targetClass bc:ResearchPaper ;
+    sh:property [
+        sh:path bc:hasDOI ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path bc:hasTitle ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .
+
+bc:ObservationShape a sh:NodeShape ;
+    sh:targetClass bc:ScientificObservation ;
+    sh:property [
+        sh:path bc:hasUnit ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path bc:reportedIn ;
+        sh:class bc:ResearchPaper ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path bc:supportedByEvidence ;
+        sh:minCount 1 ;
+    ] .
+
+bc:MeasurementMethodShape a sh:NodeShape ;
+    sh:targetClass bc:MeasurementMethod ;
+    sh:property [
+        sh:path bc:hasLabel ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] .

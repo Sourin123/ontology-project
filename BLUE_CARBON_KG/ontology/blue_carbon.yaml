@@ -1,0 +1,221 @@
+id: https://w3id.org/bluecarbon
+name: blue_carbon
+title: Blue Carbon Literature Knowledge Extraction Schema
+description: >-
+  LinkML schema for OntoGPT SPIRES extraction and structured validation of
+  Blue Carbon scientific knowledge across Mangrove, Seagrass, and Salt Marsh ecosystems.
+license: https://creativecommons.org/publicdomain/zero/1.0/
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  bc: http://purl.org/bluecarbon/ontology/
+  ENVO: http://purl.obolibrary.org/obo/ENVO_
+  CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+  NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
+  GAZ: http://purl.obolibrary.org/obo/GAZ_
+  UO: http://purl.obolibrary.org/obo/UO_
+  prov: http://www.w3.org/ns/prov#
+  sosa: http://www.w3.org/ns/sosa/
+  qudt: http://qudt.org/schema/qudt/
+
+default_prefix: bc
+default_range: string
+
+imports:
+  - linkml:types
+
+enums:
+  EpistemicStatusEnum:
+    permissible_values:
+      explicit:
+        description: Explicitly reported relationship in text.
+      experimental_finding:
+        description: Directly measured or observed experimental finding.
+      review_summary:
+        description: Summary of prior studies in a review or meta-analysis.
+      model_inferred:
+        description: Relationship predicted or inferred by a model.
+      hypothesis:
+        description: Speculative or hypothesized relationship; not an established fact.
+
+classes:
+  NamedEntity:
+    abstract: true
+    attributes:
+      id:
+        identifier: true
+        range: string
+      label:
+        description: Human-readable entity label as reported in literature.
+        range: string
+
+  BlueCarbonStudy:
+    tree_root: true
+    description: Structured scientific knowledge extracted from a Blue Carbon publication.
+    attributes:
+      title:
+        range: string
+      doi:
+        range: string
+      ecosystems:
+        range: Ecosystem
+        multivalued: true
+        description: Blue carbon ecosystems investigated (mangrove, seagrass, salt marsh).
+      species:
+        range: Species
+        multivalued: true
+        description: Dominant or studied plant/fauna species (scientific binomial names).
+      carbon_pools:
+        range: CarbonPool
+        multivalued: true
+        description: Carbon pools such as soil organic carbon, above-ground biomass, below-ground biomass, dead organic matter.
+      carbon_processes:
+        range: CarbonProcess
+        multivalued: true
+        description: Carbon processes such as sequestration, storage, burial, emission.
+      environmental_factors:
+        range: EnvironmentalFactor
+        multivalued: true
+        description: Environmental variables such as salinity, temperature, soil pH, hydrology.
+      sediments:
+        range: Sediment
+        multivalued: true
+      soil_properties:
+        range: SoilProperty
+        multivalued: true
+      geographic_locations:
+        range: GeographicEntity
+        multivalued: true
+      methods:
+        range: Method
+        multivalued: true
+      conservation_activities:
+        range: ConservationActivity
+        multivalued: true
+      datasets:
+        range: Dataset
+        multivalued: true
+      observations:
+        range: ScientificObservation
+        multivalued: true
+      relationships:
+        range: ScientificRelationship
+        multivalued: true
+
+  Ecosystem:
+    is_a: NamedEntity
+    id_prefixes:
+      - ENVO
+
+  Species:
+    is_a: NamedEntity
+    id_prefixes:
+      - NCBITaxon
+
+  CarbonPool:
+    is_a: NamedEntity
+    id_prefixes:
+      - ENVO
+      - CHEBI
+
+  CarbonProcess:
+    is_a: NamedEntity
+
+  EnvironmentalFactor:
+    is_a: NamedEntity
+    id_prefixes:
+      - ENVO
+
+  GeographicEntity:
+    is_a: NamedEntity
+    id_prefixes:
+      - GAZ
+
+  Method:
+    is_a: NamedEntity
+
+  ResearchPaper:
+    is_a: NamedEntity
+    attributes:
+      doi:
+        range: string
+      year:
+        range: integer
+
+  Dataset:
+    is_a: NamedEntity
+
+  ConservationActivity:
+    is_a: NamedEntity
+
+  Sediment:
+    is_a: NamedEntity
+    id_prefixes:
+      - ENVO
+
+  SoilProperty:
+    is_a: NamedEntity
+
+  Measurement:
+    attributes:
+      parameter:
+        range: string
+      raw_value:
+        range: string
+      raw_unit:
+        range: string
+      normalized_value:
+        range: float
+      normalized_unit:
+        range: string
+      sampling_depth:
+        range: string
+
+  ScientificObservation:
+    description: Single reported scientific measurement anchored to ecosystem, parameter, location, method, paper, and evidence.
+    attributes:
+      concernsEcosystem:
+        range: Ecosystem
+      measures:
+        range: string
+      hasCarbonPool:
+        range: CarbonPool
+      measurement:
+        range: Measurement
+      locatedIn:
+        range: GeographicEntity
+      usesMethod:
+        range: Method
+      hasSpecies:
+        range: Species
+      reportedIn:
+        range: ResearchPaper
+      study_period:
+        range: string
+      source_page:
+        range: integer
+      section:
+        range: string
+      evidence_text:
+        range: string
+      epistemic_status:
+        range: EpistemicStatusEnum
+
+  ScientificRelationship:
+    attributes:
+      subject:
+        range: string
+      predicate:
+        range: string
+      object:
+        range: string
+      epistemic_status:
+        range: EpistemicStatusEnum
+      evidence_text:
+        range: string
+      section:
+        range: string
+      source_page:
+        range: integer
+      confidence:
+        range: float

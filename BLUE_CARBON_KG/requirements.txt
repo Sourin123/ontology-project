@@ -1,0 +1,44 @@
+# Core
+click>=8.1
+pyyaml>=6.0
+python-dotenv>=1.0
+pydantic>=2.0
+tqdm>=4.65
+requests>=2.31
+urllib3>=2.0
+
+# Database
+sqlalchemy>=2.0
+
+# NLP & ML (install PyTorch CUDA build separately per README for GTX 1650)
+torch>=2.0
+transformers>=4.51.3,<5.0.0
+huggingface_hub>=0.21.4,<1.0
+sentencepiece<0.2.1
+gliner>=0.2
+
+# PDF Processing
+pymupdf>=1.23
+lxml>=4.9
+beautifulsoup4>=4.12
+pytesseract>=0.3
+pillow>=10.0
+# Optional table fallback (requires Ghostscript):
+# camelot-py[cv]>=0.11
+
+# Ontology & Knowledge Graph
+rdflib>=7.0
+owlready2>=0.46
+pyshacl>=0.25
+linkml>=1.6
+linkml-runtime>=1.6
+
+# Scientific Unit Conversion
+pint>=0.23
+
+# OntoGPT (SPIRES)
+ontogpt>=1.0
+
+# Testing
+pytest>=7.4
+pytest-cov>=4.1

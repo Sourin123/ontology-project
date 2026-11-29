@@ -1,0 +1,19 @@
+[SYNTHETIC TEST DATA - NOT FROM REAL PUBLICATION]
+Abstract
+In this study, we investigated soil organic carbon stocks in mangrove forests along the coast of Southeast Asia.
+
+Methods
+Soil samples were collected from three sites at depths of 0-30 cm, 30-60 cm, and 60-100 cm using sediment cores.
+Salinity varied between 15 and 35 PSU, and soil pH ranged from 5.2 to 7.1.
+Temperature ranged from 24.5°C to 32.1°C across sampling periods.
+
+Results
+The mean soil organic carbon stock was 185.3 ± 42.7 Mg C ha⁻¹ in the top 1 m of soil.
+Above-ground biomass carbon was estimated at 95.2 Mg C ha⁻¹ using allometric equations.
+Carbon sequestration rates ranged from 1.2 to 3.8 Mg C ha⁻¹ yr⁻¹ across the study sites.
+Carbon burial rates averaged 150 g C m⁻² yr⁻¹ in Rhizophora apiculata stands.
+Organic carbon content averaged 4.5 % in surface sediments, with carbon density of 0.032 g C cm⁻³.
+The dominant species were Rhizophora apiculata and Avicennia marina.
+
+Discussion
+We hypothesize that tidal hydrology may increase carbon burial rates under moderate salinity.

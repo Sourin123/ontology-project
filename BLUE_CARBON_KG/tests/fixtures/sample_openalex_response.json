@@ -1,0 +1,33 @@
+{
+  "meta": {"count": 1, "page": 1, "per_page": 50, "next_cursor": null},
+  "results": [
+    {
+      "id": "https://openalex.org/W0000000001",
+      "doi": "https://doi.org/10.1234/test.2024.001",
+      "title": "Soil organic carbon stocks in mangrove ecosystems: A synthetic test case",
+      "publication_year": 2024,
+      "primary_location": {
+        "source": {
+          "display_name": "Ecological Engineering",
+          "issn_l": "0925-8574"
+        }
+      },
+      "authorships": [
+        {
+          "author": {"display_name": "Jane Doe"},
+          "institutions": [{"display_name": "Marine Carbon Institute"}]
+        }
+      ],
+      "abstract_inverted_index": {
+        "This": [0], "synthetic": [1], "study": [2], "examines": [3],
+        "soil": [4], "organic": [5], "carbon": [6], "in": [7],
+        "mangrove": [8], "ecosystems.": [9]
+      },
+      "open_access": {"is_oa": true, "oa_url": "https://example.org/paper.pdf", "oa_status": "gold"},
+      "best_oa_location": {"pdf_url": "https://example.org/paper.pdf", "license": "cc-by"},
+      "locations": [],
+      "cited_by_count": 15,
+      "type": "article"
+    }
+  ]
+}

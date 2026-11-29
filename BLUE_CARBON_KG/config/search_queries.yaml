@@ -1,0 +1,61 @@
+ecosystem_keywords:
+  - mangrove
+  - "mangrove forest"
+  - seagrass
+  - "seagrass meadow"
+  - "salt marsh"
+  - "coastal wetland"
+  - "tidal wetland"
+
+carbon_keywords:
+  - "blue carbon"
+  - "carbon stock"
+  - "carbon sequestration"
+  - "carbon storage"
+  - "carbon burial"
+  - "soil organic carbon"
+  - "carbon accumulation"
+  - "carbon flux"
+  - "carbon emission"
+
+environmental_keywords:
+  - salinity
+  - temperature
+  - "soil pH"
+  - sediment
+  - hydrology
+  - "organic matter"
+  - "nutrient availability"
+
+methodology_keywords:
+  - "soil sampling"
+  - "sediment core"
+  - "remote sensing"
+  - "biomass estimation"
+  - "carbon density"
+  - "laboratory analysis"
+  - "carbon accounting"
+
+query_combinations:
+  mangrove:
+    - ecosystem: ["mangrove", "mangrove forest"]
+      carbon: ["blue carbon", "carbon stock", "carbon sequestration", "soil organic carbon"]
+    - ecosystem: ["mangrove"]
+      carbon: ["carbon storage", "carbon burial", "carbon accumulation"]
+    - ecosystem: ["mangrove"]
+      environmental: ["salinity", "sediment"]
+  seagrass:
+    - ecosystem: ["seagrass", "seagrass meadow"]
+      carbon: ["blue carbon", "carbon stock", "carbon sequestration", "soil organic carbon"]
+    - ecosystem: ["seagrass"]
+      carbon: ["carbon storage", "carbon burial", "carbon accumulation"]
+  salt_marsh:
+    - ecosystem: ["salt marsh", "coastal wetland", "tidal wetland"]
+      carbon: ["blue carbon", "carbon stock", "carbon sequestration"]
+    - ecosystem: ["salt marsh"]
+      carbon: ["carbon storage", "carbon burial", "soil organic carbon"]
+  cross_ecosystem:
+    - ecosystem: ["blue carbon"]
+      carbon: ["carbon stock", "carbon sequestration", "carbon storage"]
+    - ecosystem: ["coastal wetland"]
+      carbon: ["carbon flux", "carbon emission"]

@@ -1,0 +1,21 @@
+{
+  "note": "SYNTHETIC MANUALLY ANNOTATED EVALUATION SAMPLE",
+  "text": "Soil organic carbon stock in mangrove forests averaged 185.3 ± 42.7 Mg C ha⁻¹. Above-ground biomass carbon was 95.2 Mg C ha⁻¹. Carbon burial rates averaged 150 g C m⁻² yr⁻¹ in Rhizophora apiculata stands. Salinity was 25 PSU and soil pH was 6.4.",
+  "gold_entities": [
+    {"text": "mangrove forests", "label": "Ecosystem"},
+    {"text": "Soil organic carbon", "label": "CarbonPool"},
+    {"text": "Rhizophora apiculata", "label": "Species"},
+    {"text": "Salinity", "label": "EnvironmentalFactor"}
+  ],
+  "gold_relations": [
+    {"subject_text": "mangrove forests", "predicate": "hasCarbonPool", "object_text": "Soil organic carbon"},
+    {"subject_text": "mangrove forests", "predicate": "hasSpecies", "object_text": "Rhizophora apiculata"}
+  ],
+  "gold_measurements": [
+    {"parameter_type": "soil_organic_carbon_stock", "normalized_value": 185.3, "normalized_unit": "Mg C ha-1", "ecosystem": "mangrove"},
+    {"parameter_type": "above_ground_biomass_carbon", "normalized_value": 95.2, "normalized_unit": "Mg C ha-1"},
+    {"parameter_type": "carbon_burial_rate", "normalized_value": 1.5, "normalized_unit": "Mg C ha-1 yr-1"},
+    {"parameter_type": "salinity", "normalized_value": 25.0, "normalized_unit": "PSU"},
+    {"parameter_type": "soil_ph", "normalized_value": 6.4, "normalized_unit": "pH"}
+  ]
+}

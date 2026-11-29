@@ -1,0 +1,82 @@
+project:
+  name: "Blue Carbon Knowledge Graph"
+  version: "1.0.0"
+  description: "Automated Blue Carbon Literature Extraction and Knowledge Graph"
+
+hardware:
+  device: "auto"  # auto, cpu, cuda
+  max_gpu_memory_fraction: 0.85
+  inference_batch_size: 4
+  max_concurrent_downloads: 2
+  max_pdf_workers: 1
+
+literature:
+  target_total: 1000
+  targets:
+    mangrove: 250
+    seagrass: 250
+    salt_marsh: 250
+    cross_ecosystem: 250
+  year_range:
+    start: 2000
+    end: 2026
+  apis:
+    openalex:
+      base_url: "https://api.openalex.org"
+      rate_limit: 10  # requests per second
+      page_size: 50
+    crossref:
+      base_url: "https://api.crossref.org"
+      rate_limit: 5
+      page_size: 50
+    semantic_scholar:
+      base_url: "https://api.semanticscholar.org/graph/v1"
+      rate_limit: 3
+      page_size: 100
+
+download:
+  max_retries: 3
+  retry_backoff_factor: 2
+  timeout: 60
+  chunk_size: 8192
+  min_pdf_size: 1024  # bytes
+  max_pdf_size: 104857600  # 100MB
+
+pdf_processing:
+  grobid_url: "http://localhost:8070"
+  use_grobid: false  # Set true if GROBID server is running
+  use_ocr: true
+  ocr_language: "eng"
+  max_pages: 200
+
+extraction:
+  gliner:
+    model: "urchade/gliner_small-v2.1"
+    threshold: 0.5
+    batch_size: 4
+    max_length: 512
+  ontogpt:
+    enabled: true
+    model: "gpt-4o-mini"  # or ollama/llama3 for local
+    schema: "blue_carbon"
+
+ontology:
+  base_iri: "http://purl.org/bluecarbon/ontology/"
+  output_formats:
+    - owl
+    - ttl
+    - jsonld
+
+knowledge_graph:
+  base_iri: "http://purl.org/bluecarbon/kg/"
+  validate_shacl: true
+  generate_provenance: true
+
+database:
+  url: "sqlite:///data/blue_carbon.db"
+  echo: false
+
+logging:
+  level: "INFO"
+  file: "logs/blue_carbon.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
