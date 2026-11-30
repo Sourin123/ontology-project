@@ -1,109 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rdf:RDF
-  xmlns:owl="http://www.w3.org/2002/07/owl#"
-  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
-  xmlns:dcterms="http://purl.org/dc/terms/"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
 >
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/DeadOrganicMatter">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonPool"/>
-    <rdfs:label xml:lang="en">Dead Organic Matter</rdfs:label>
-    <rdfs:comment xml:lang="en">Carbon stored in litter, woody debris, and dead roots.</rdfs:comment>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/influencedBy">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/EnvironmentalFactor"/>
-    <rdfs:label xml:lang="en">influenced by</rdfs:label>
-    <rdfs:comment xml:lang="en">Relates a carbon pool or process to an influencing environmental factor.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasRawUnit">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has raw reported unit</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasValue">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
-    <rdfs:label xml:lang="en">has normalized numeric value</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasDOI">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ResearchPaper"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has DOI</rdfs:label>
-  </owl:DatatypeProperty>
   <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasPageNumber">
     <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
     <rdfs:label xml:lang="en">has PDF page number</rdfs:label>
   </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasConfidence">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
-    <rdfs:label xml:lang="en">has extraction confidence</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/concernsEcosystem">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
-    <rdfs:label xml:lang="en">concerns ecosystem</rdfs:label>
-    <rdfs:comment xml:lang="en">Links a scientific observation to the specific ecosystem studied.</rdfs:comment>
-    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonEmission">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonProcess"/>
-    <rdfs:label xml:lang="en">Carbon Emission</rdfs:label>
-    <rdfs:comment xml:lang="en">Release of greenhouse gases (CO2, CH4, N2O) from disturbed or natural coastal wetlands.</rdfs:comment>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/hasCarbonPool">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/CarbonPool"/>
-    <rdfs:label xml:lang="en">has carbon pool</rdfs:label>
-    <rdfs:comment xml:lang="en">Links an ecosystem to a carbon pool present in it.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonSequestration">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonProcess"/>
-    <rdfs:label xml:lang="en">Carbon Sequestration</rdfs:label>
-    <rdfs:comment xml:lang="en">Long-term removal and retention of atmospheric CO2 in coastal biomass and soils.</rdfs:comment>
-  </owl:Class>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasRawValue">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has raw reported value</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/usesMethod">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/MeasurementMethod"/>
-    <rdfs:label xml:lang="en">uses method</rdfs:label>
-    <rdfs:comment xml:lang="en">Links an observation to the field or laboratory procedure used.</rdfs:comment>
-    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/usedProcedure"/>
-  </owl:ObjectProperty>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasJournal">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ResearchPaper"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has journal</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/AboveGroundBiomass">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonPool"/>
-    <rdfs:label xml:lang="en">Above-Ground Biomass Carbon</rdfs:label>
-    <rdfs:comment xml:lang="en">Carbon stored in living plant biomass above the soil or sediment surface.</rdfs:comment>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/hasSpecies">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/Species"/>
-    <rdfs:label xml:lang="en">has species</rdfs:label>
-    <rdfs:comment xml:lang="en">Associates an ecosystem or observation with a dominant or studied species.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasEvidenceText">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has verbatim evidence text</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonStorage">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonProcess"/>
-    <rdfs:label xml:lang="en">Carbon Storage</rdfs:label>
-    <rdfs:comment xml:lang="en">Retention of carbon stocks within ecosystem pools over time.</rdfs:comment>
-  </owl:Class>
   <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Mangrove">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
     <rdfs:label xml:lang="en">Mangrove Ecosystem</rdfs:label>
@@ -112,83 +19,32 @@
     <owl:disjointWith rdf:resource="http://purl.org/bluecarbon/ontology/SeagrassMeadow"/>
     <owl:disjointWith rdf:resource="http://purl.org/bluecarbon/ontology/SaltMarsh"/>
   </owl:Class>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasSection">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has document section</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/locatedIn">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/GeographicEntity"/>
-    <rdfs:label xml:lang="en">located in</rdfs:label>
-    <rdfs:comment xml:lang="en">Associates an ecosystem or observation with a geographic location.</rdfs:comment>
-  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CoastalWetland">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
+    <rdfs:label xml:lang="en">Coastal Wetland</rdfs:label>
+    <rdfs:comment xml:lang="en">General coastal or tidal vegetated wetland ecosystem.</rdfs:comment>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000143"/>
+  </owl:Class>
   <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/containsSediment">
     <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
     <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/Sediment"/>
     <rdfs:label xml:lang="en">contains sediment</rdfs:label>
     <rdfs:comment xml:lang="en">Links an ecosystem to sediment types documented in the study.</rdfs:comment>
   </owl:ObjectProperty>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasEpistemicStatus">
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasJournal">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ResearchPaper"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has journal</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasRawUnit">
     <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has epistemic status</rdfs:label>
+    <rdfs:label xml:lang="en">has raw reported unit</rdfs:label>
   </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Temperature">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/EnvironmentalFactor"/>
-    <rdfs:label xml:lang="en">Temperature</rdfs:label>
-    <rdfs:comment xml:lang="en">Water, air, or sediment temperature.</rdfs:comment>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/hasObservation">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
-    <rdfs:label xml:lang="en">has observation</rdfs:label>
-    <rdfs:comment xml:lang="en">Links an ecosystem or paper to a scientific observation.</rdfs:comment>
-  </owl:ObjectProperty>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/reportedIn">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/ResearchPaper"/>
-    <rdfs:label xml:lang="en">reported in</rdfs:label>
-    <rdfs:comment xml:lang="en">Links an observation or assertion to the source publication.</rdfs:comment>
-    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasDerivedFrom"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/BelowGroundBiomass">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonPool"/>
-    <rdfs:label xml:lang="en">Below-Ground Biomass Carbon</rdfs:label>
-    <rdfs:comment xml:lang="en">Carbon stored in living root and rhizome biomass.</rdfs:comment>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/hasMeasurement">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/Measurement"/>
-    <rdfs:label xml:lang="en">has measurement</rdfs:label>
-    <rdfs:comment xml:lang="en">Links a scientific observation to its quantified value and unit.</rdfs:comment>
-    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hasResult"/>
-  </owl:ObjectProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/ConservationActivity">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:label xml:lang="en">Conservation Activity</rdfs:label>
-    <rdfs:comment xml:lang="en">Management, restoration, or blue carbon accounting intervention.</rdfs:comment>
-  </owl:Class>
-  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/performsProcess">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
-    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/CarbonProcess"/>
-    <rdfs:label xml:lang="en">performs process</rdfs:label>
-    <rdfs:comment xml:lang="en">Links an ecosystem to a carbon sequestration, storage, burial, or emission process.</rdfs:comment>
-  </owl:ObjectProperty>
   <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Salinity">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/EnvironmentalFactor"/>
     <rdfs:label xml:lang="en">Salinity</rdfs:label>
     <rdfs:comment xml:lang="en">Dissolved salt concentration of porewater or overlying water.</rdfs:comment>
-  </owl:Class>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasStudyPeriod">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has study period</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/SoilPH">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/EnvironmentalFactor"/>
-    <rdfs:label xml:lang="en">Soil pH</rdfs:label>
-    <rdfs:comment xml:lang="en">Acidity or alkalinity of wetland soil or sediment.</rdfs:comment>
   </owl:Class>
   <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/supportedByEvidence">
     <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
@@ -201,55 +57,212 @@
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
     <rdfs:label xml:lang="en">has normalized unit</rdfs:label>
   </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://www.w3.org/ns/sosa/ObservableProperty">
-    <rdfs:label xml:lang="en">SOSA Observable Property</rdfs:label>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/SoilPH">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/EnvironmentalFactor"/>
+    <rdfs:label xml:lang="en">Soil pH</rdfs:label>
+    <rdfs:comment xml:lang="en">Acidity or alkalinity of wetland soil or sediment.</rdfs:comment>
   </owl:Class>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasParameterType">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonStorage">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonProcess"/>
+    <rdfs:label xml:lang="en">Carbon Storage</rdfs:label>
+    <rdfs:comment xml:lang="en">Retention of carbon stocks within ecosystem pools over time.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Dataset">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdfs:label xml:lang="en">Dataset</rdfs:label>
+    <rdfs:comment xml:lang="en">Published scientific dataset associated with a blue carbon study.</rdfs:comment>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasScientificName">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/Species"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has parameter type</rdfs:label>
+    <rdfs:label xml:lang="en">has scientific name</rdfs:label>
   </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/isAmbiguous">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-    <rdfs:label xml:lang="en">is ambiguous and needs review</rdfs:label>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasEvidenceText">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has verbatim evidence text</rdfs:label>
   </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/SoilOrganicCarbon">
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasTitle">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ResearchPaper"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has title</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/hasCarbonPool">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/CarbonPool"/>
+    <rdfs:label xml:lang="en">has carbon pool</rdfs:label>
+    <rdfs:comment xml:lang="en">Links an ecosystem to a carbon pool present in it.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/DeadOrganicMatter">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonPool"/>
-    <rdfs:label xml:lang="en">Soil Organic Carbon</rdfs:label>
-    <rdfs:comment xml:lang="en">Organic carbon stored in marine or coastal wetland soils and sediments.</rdfs:comment>
+    <rdfs:label xml:lang="en">Dead Organic Matter</rdfs:label>
+    <rdfs:comment xml:lang="en">Carbon stored in litter, woody debris, and dead roots.</rdfs:comment>
   </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CoastalWetland">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
-    <rdfs:label xml:lang="en">Coastal Wetland</rdfs:label>
-    <rdfs:comment xml:lang="en">General coastal or tidal vegetated wetland ecosystem.</rdfs:comment>
-    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_00000143"/>
-  </owl:Class>
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
   <owl:Ontology rdf:about="http://purl.org/bluecarbon/ontology">
     <dcterms:title xml:lang="en">Blue Carbon Knowledge Ontology</dcterms:title>
     <dcterms:description xml:lang="en">Formal OWL 2 ontology for Mangrove, Seagrass, and Salt Marsh Blue Carbon literature observations, reusing selective PROV-O, SOSA, QUDT, and GeoSPARQL terms.</dcterms:description>
     <owl:versionInfo>1.0.0</owl:versionInfo>
   </owl:Ontology>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/hasSpecies">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/Species"/>
+    <rdfs:label xml:lang="en">has species</rdfs:label>
+    <rdfs:comment xml:lang="en">Associates an ecosystem or observation with a dominant or studied species.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonSequestration">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonProcess"/>
+    <rdfs:label xml:lang="en">Carbon Sequestration</rdfs:label>
+    <rdfs:comment xml:lang="en">Long-term removal and retention of atmospheric CO2 in coastal biomass and soils.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/BelowGroundBiomass">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonPool"/>
+    <rdfs:label xml:lang="en">Below-Ground Biomass Carbon</rdfs:label>
+    <rdfs:comment xml:lang="en">Carbon stored in living root and rhizome biomass.</rdfs:comment>
+  </owl:Class>
   <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonBurial">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonProcess"/>
     <rdfs:label xml:lang="en">Carbon Burial</rdfs:label>
     <rdfs:comment xml:lang="en">Vertical accumulation and preservation of organic carbon in coastal sediments.</rdfs:comment>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/hasMeasurement">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/Measurement"/>
+    <rdfs:label xml:lang="en">has measurement</rdfs:label>
+    <rdfs:comment xml:lang="en">Links a scientific observation to its quantified value and unit.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hasResult"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/concernsEcosystem">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
+    <rdfs:label xml:lang="en">concerns ecosystem</rdfs:label>
+    <rdfs:comment xml:lang="en">Links a scientific observation to the specific ecosystem studied.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasDOI">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ResearchPaper"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has DOI</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/AboveGroundBiomass">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonPool"/>
+    <rdfs:label xml:lang="en">Above-Ground Biomass Carbon</rdfs:label>
+    <rdfs:comment xml:lang="en">Carbon stored in living plant biomass above the soil or sediment surface.</rdfs:comment>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasStudyPeriod">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has study period</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonEmission">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonProcess"/>
+    <rdfs:label xml:lang="en">Carbon Emission</rdfs:label>
+    <rdfs:comment xml:lang="en">Release of greenhouse gases (CO2, CH4, N2O) from disturbed or natural coastal wetlands.</rdfs:comment>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasConfidence">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:label xml:lang="en">has extraction confidence</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="http://www.w3.org/ns/sosa/ObservableProperty">
+    <rdfs:label xml:lang="en">SOSA Observable Property</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/ConservationActivity">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:label xml:lang="en">Conservation Activity</rdfs:label>
+    <rdfs:comment xml:lang="en">Management, restoration, or blue carbon accounting intervention.</rdfs:comment>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasValue">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:label xml:lang="en">has normalized numeric value</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasParameterType">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has parameter type</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/SedimentCharacteristics">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/EnvironmentalFactor"/>
+    <rdfs:label xml:lang="en">Sediment Characteristics</rdfs:label>
+    <rdfs:comment xml:lang="en">Physical and mineralogical traits of coastal sediment.</rdfs:comment>
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/performsProcess">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/CarbonProcess"/>
+    <rdfs:label xml:lang="en">performs process</rdfs:label>
+    <rdfs:comment xml:lang="en">Links an ecosystem to a carbon sequestration, storage, burial, or emission process.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasSection">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has document section</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/reportedIn">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/ResearchPaper"/>
+    <rdfs:label xml:lang="en">reported in</rdfs:label>
+    <rdfs:comment xml:lang="en">Links an observation or assertion to the source publication.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasDerivedFrom"/>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/SoilProperty">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:label xml:lang="en">Soil Property</rdfs:label>
+    <rdfs:comment xml:lang="en">Measurable physicochemical property of wetland soil (e.g., bulk density, organic matter).</rdfs:comment>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasSamplingDepth">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has sampling depth</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/influencedBy">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/EnvironmentalFactor"/>
+    <rdfs:label xml:lang="en">influenced by</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a carbon pool or process to an influencing environmental factor.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/hasObservation">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
+    <rdfs:label xml:lang="en">has observation</rdfs:label>
+    <rdfs:comment xml:lang="en">Links an ecosystem or paper to a scientific observation.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasEpistemicStatus">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has epistemic status</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/usesMethod">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/MeasurementMethod"/>
+    <rdfs:label xml:lang="en">uses method</rdfs:label>
+    <rdfs:comment xml:lang="en">Links an observation to the field or laboratory procedure used.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/usedProcedure"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasRawValue">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has raw reported value</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="http://purl.org/bluecarbon/ontology/locatedIn">
+    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:range rdf:resource="http://purl.org/bluecarbon/ontology/GeographicEntity"/>
+    <rdfs:label xml:lang="en">located in</rdfs:label>
+    <rdfs:comment xml:lang="en">Associates an ecosystem or observation with a geographic location.</rdfs:comment>
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="http://www.w3.org/ns/prov#Activity">
+    <rdfs:label xml:lang="en">PROV Activity</rdfs:label>
   </owl:Class>
   <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasYear">
     <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ResearchPaper"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
     <rdfs:label xml:lang="en">has publication year</rdfs:label>
   </owl:DatatypeProperty>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasScientificName">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/Species"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has scientific name</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Dataset">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-    <rdfs:label xml:lang="en">Dataset</rdfs:label>
-    <rdfs:comment xml:lang="en">Published scientific dataset associated with a blue carbon study.</rdfs:comment>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Temperature">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/EnvironmentalFactor"/>
+    <rdfs:label xml:lang="en">Temperature</rdfs:label>
+    <rdfs:comment xml:lang="en">Water, air, or sediment temperature.</rdfs:comment>
   </owl:Class>
   <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasLabel">
     <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
@@ -263,54 +276,24 @@
     <rdfs:comment xml:lang="en">Links an observation to the observed carbon pool or environmental factor.</rdfs:comment>
     <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/observedProperty"/>
   </owl:ObjectProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/SoilProperty">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:label xml:lang="en">Soil Property</rdfs:label>
-    <rdfs:comment xml:lang="en">Measurable physicochemical property of wetland soil (e.g., bulk density, organic matter).</rdfs:comment>
-  </owl:Class>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasTitle">
-    <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ResearchPaper"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has title</rdfs:label>
-  </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/SedimentCharacteristics">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/EnvironmentalFactor"/>
-    <rdfs:label xml:lang="en">Sediment Characteristics</rdfs:label>
-    <rdfs:comment xml:lang="en">Physical and mineralogical traits of coastal sediment.</rdfs:comment>
-  </owl:Class>
-  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
-  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/hasSamplingDepth">
+  <owl:DatatypeProperty rdf:about="http://purl.org/bluecarbon/ontology/isAmbiguous">
     <rdfs:domain rdf:resource="http://purl.org/bluecarbon/ontology/ScientificObservation"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has sampling depth</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="en">is ambiguous and needs review</rdfs:label>
   </owl:DatatypeProperty>
-  <owl:Class rdf:about="http://www.w3.org/ns/prov#Activity">
-    <rdfs:label xml:lang="en">PROV Activity</rdfs:label>
-  </owl:Class>
   <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
-  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Measurement">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:subClassOf rdf:resource="http://qudt.org/schema/qudt/QuantityValue"/>
-    <rdfs:label xml:lang="en">Measurement</rdfs:label>
-    <rdfs:comment xml:lang="en">Quantified value and unit for a scientific observation.</rdfs:comment>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/SoilOrganicCarbon">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/CarbonPool"/>
+    <rdfs:label xml:lang="en">Soil Organic Carbon</rdfs:label>
+    <rdfs:comment xml:lang="en">Organic carbon stored in marine or coastal wetland soils and sediments.</rdfs:comment>
   </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/EnvironmentalFactor">
+  <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/EvidenceSpan">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:label xml:lang="en">Environmental Factor</rdfs:label>
-    <rdfs:comment xml:lang="en">Abiotic or physical driver affecting blue carbon storage and flux.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/ScientificObservation">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
-    <rdfs:label xml:lang="en">Scientific Observation</rdfs:label>
-    <rdfs:comment xml:lang="en">Individual measurement event linking ecosystem, carbon pool/parameter, value, unit, depth, location, method, paper, and evidence.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Ecosystem">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:label xml:lang="en">Ecosystem</rdfs:label>
-    <rdfs:comment xml:lang="en">Coastal vegetated marine ecosystem capable of long-term carbon sequestration.</rdfs:comment>
-    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_01000254"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdfs:label xml:lang="en">Evidence Span</rdfs:label>
+    <rdfs:comment xml:lang="en">Verbatim sentence or span from a publication supporting an assertion.</rdfs:comment>
   </owl:Class>
   <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/SaltMarsh">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/Ecosystem"/>
@@ -318,29 +301,11 @@
     <rdfs:comment xml:lang="en">Coastal temperate intertidal marsh dominated by salt-tolerant herbaceous plants.</rdfs:comment>
     <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_01000054"/>
   </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonProcess">
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/ScientificObservation">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:label xml:lang="en">Carbon Process</rdfs:label>
-    <rdfs:comment xml:lang="en">Biogeochemical process governing carbon uptake, storage, burial, or loss.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonPool">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:label xml:lang="en">Carbon Pool</rdfs:label>
-    <rdfs:comment xml:lang="en">Physical compartment where carbon is stored within an ecosystem.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Species">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:label xml:lang="en">Species</rdfs:label>
-    <rdfs:comment xml:lang="en">Biological taxon (plant or associated organism) recorded in a blue carbon study.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/GeographicEntity">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:label xml:lang="en">Geographic Entity</rdfs:label>
-    <rdfs:comment xml:lang="en">Study site, estuary, coastline, or region.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://www.w3.org/ns/sosa/Observation">
-    <rdfs:label xml:lang="en">SOSA Observation</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:label xml:lang="en">Scientific Observation</rdfs:label>
+    <rdfs:comment xml:lang="en">Individual measurement event linking ecosystem, carbon pool/parameter, value, unit, depth, location, method, paper, and evidence.</rdfs:comment>
   </owl:Class>
   <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/MeasurementMethod">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
@@ -348,33 +313,20 @@
     <rdfs:label xml:lang="en">Measurement Method</rdfs:label>
     <rdfs:comment xml:lang="en">Analytical or field sampling procedure used to obtain an observation.</rdfs:comment>
   </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/BlueCarbonEntity">
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-    <rdfs:label xml:lang="en">Blue Carbon Entity</rdfs:label>
-    <rdfs:comment xml:lang="en">Root concept for all domain entities in the Blue Carbon Knowledge Graph.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://www.w3.org/ns/prov#Entity">
-    <rdfs:label xml:lang="en">PROV Entity</rdfs:label>
-  </owl:Class>
-  <owl:Class rdf:about="http://www.w3.org/ns/sosa/Procedure">
-    <rdfs:label xml:lang="en">SOSA Procedure</rdfs:label>
-  </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Sediment">
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Ecosystem">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:label xml:lang="en">Sediment</rdfs:label>
-    <rdfs:comment xml:lang="en">Deposited particulate material forming coastal wetland substrate.</rdfs:comment>
-  </owl:Class>
-  <owl:Class rdf:about="http://www.opengis.net/ont/geosparql#Feature">
-    <rdfs:label xml:lang="en">GeoSPARQL Feature</rdfs:label>
-  </owl:Class>
-  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/EvidenceSpan">
-    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
-    <rdfs:label xml:lang="en">Evidence Span</rdfs:label>
-    <rdfs:comment xml:lang="en">Verbatim sentence or span from a publication supporting an assertion.</rdfs:comment>
+    <rdfs:label xml:lang="en">Ecosystem</rdfs:label>
+    <rdfs:comment xml:lang="en">Coastal vegetated marine ecosystem capable of long-term carbon sequestration.</rdfs:comment>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_01000254"/>
   </owl:Class>
   <owl:Class rdf:about="http://qudt.org/schema/qudt/QuantityValue">
     <rdfs:label xml:lang="en">QUDT Quantity Value</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Measurement">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:subClassOf rdf:resource="http://qudt.org/schema/qudt/QuantityValue"/>
+    <rdfs:label xml:lang="en">Measurement</rdfs:label>
+    <rdfs:comment xml:lang="en">Quantified value and unit for a scientific observation.</rdfs:comment>
   </owl:Class>
   <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/ResearchPaper">
     <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
@@ -388,5 +340,53 @@
     <rdfs:comment xml:lang="en">Subtidal or intertidal marine angiosperm meadow.</rdfs:comment>
     <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/ENVO_01000053"/>
     <owl:disjointWith rdf:resource="http://purl.org/bluecarbon/ontology/SaltMarsh"/>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Species">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:label xml:lang="en">Species</rdfs:label>
+    <rdfs:comment xml:lang="en">Biological taxon (plant or associated organism) recorded in a blue carbon study.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://www.w3.org/ns/prov#Entity">
+    <rdfs:label xml:lang="en">PROV Entity</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/Sediment">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:label xml:lang="en">Sediment</rdfs:label>
+    <rdfs:comment xml:lang="en">Deposited particulate material forming coastal wetland substrate.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/EnvironmentalFactor">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:label xml:lang="en">Environmental Factor</rdfs:label>
+    <rdfs:comment xml:lang="en">Abiotic or physical driver affecting blue carbon storage and flux.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://www.opengis.net/ont/geosparql#Feature">
+    <rdfs:label xml:lang="en">GeoSPARQL Feature</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://www.w3.org/ns/sosa/Procedure">
+    <rdfs:label xml:lang="en">SOSA Procedure</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://www.w3.org/ns/sosa/Observation">
+    <rdfs:label xml:lang="en">SOSA Observation</rdfs:label>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonProcess">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:label xml:lang="en">Carbon Process</rdfs:label>
+    <rdfs:comment xml:lang="en">Biogeochemical process governing carbon uptake, storage, burial, or loss.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/GeographicEntity">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:label xml:lang="en">Geographic Entity</rdfs:label>
+    <rdfs:comment xml:lang="en">Study site, estuary, coastline, or region.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/BlueCarbonEntity">
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="en">Blue Carbon Entity</rdfs:label>
+    <rdfs:comment xml:lang="en">Root concept for all domain entities in the Blue Carbon Knowledge Graph.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:about="http://purl.org/bluecarbon/ontology/CarbonPool">
+    <rdfs:subClassOf rdf:resource="http://purl.org/bluecarbon/ontology/BlueCarbonEntity"/>
+    <rdfs:label xml:lang="en">Carbon Pool</rdfs:label>
+    <rdfs:comment xml:lang="en">Physical compartment where carbon is stored within an ecosystem.</rdfs:comment>
   </owl:Class>
 </rdf:RDF>

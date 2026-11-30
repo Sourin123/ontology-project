@@ -158,9 +158,13 @@ Copy-Item .env.example .env
 
 | Variable | Required? | Purpose |
 | :--- | :--- | :--- |
-| `OPENAI_API_KEY` | Optional (for OntoGPT cloud LLM) | Enables `OntoGPTExtractor` (`SPIRESEngine`) using OpenAI models. |
+| `OPENROUTER_API_KEY` | Optional (for OntoGPT via OpenRouter) | Enables `OntoGPTExtractor` (`SPIRESEngine`) using OpenRouter models (e.g., `ONTOGPT_MODEL=openrouter/openai/gpt-4o-mini`). |
+| `OPENCODE_API_KEY` | Optional (for OntoGPT via OpenCode Zen) | Enables `OntoGPTExtractor` (`SPIRESEngine`) using OpenCode's OpenAI-compatible API (`OPENCODE_API_BASE=https://opencode.ai/zen/v1`, e.g. `ONTOGPT_MODEL=opencode/big-pickle`). |
+| `OPENCODE_API_BASE` | Optional (default `https://opencode.ai/zen/v1`) | Base URL for OpenCode Zen API. |
+| `LLM_PROVIDER` | Optional (`auto`, `openrouter`, `opencode`, `openai`, `anthropic`, `ollama`) | Explicitly selects which configured provider to use when multiple keys are present in `.env`. |
+| `OPENAI_API_KEY` | Optional (for OntoGPT cloud LLM) | Enables `OntoGPTExtractor` (`SPIRESEngine`) using OpenAI models directly. |
 | `ANTHROPIC_API_KEY` | Optional (alternative LLM) | Enables OntoGPT via Anthropic models (via LiteLLM). |
-| `ONTOGPT_MODEL` | Optional (default `gpt-4o-mini`) | Model name for OntoGPT (e.g., `gpt-4o-mini` or local `ollama/llama3`). |
+| `ONTOGPT_MODEL` | Optional (default `gpt-4o-mini`) | Model name for OntoGPT (e.g., `openrouter/openai/gpt-4o-mini`, `opencode/big-pickle`, or `ollama/llama3`). |
 | `OLLAMA_BASE_URL` | Optional (for local LLM) | Local Ollama endpoint (e.g., `http://localhost:11434`) to run OntoGPT without cloud APIs. |
 | `OPENALEX_EMAIL` | Recommended | Enables OpenAlex polite pool (faster, reliable rate limits). |
 | `CROSSREF_EMAIL` | Recommended | Enables Crossref polite pool via `User-Agent` / `mailto`. |

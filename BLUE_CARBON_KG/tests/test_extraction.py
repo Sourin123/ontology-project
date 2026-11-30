@@ -86,6 +86,8 @@ def test_evidence_validator():
 
 
 def test_ontogpt_skips_cleanly_without_credentials(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
@@ -93,6 +95,46 @@ def test_ontogpt_skips_cleanly_without_credentials(monkeypatch):
     og = OntoGPTExtractor(model="gpt-4o-mini")
     res = og.extract("Mangroves store soil organic carbon.")
     assert res.status in ("skipped_no_credentials", "skipped_not_installed")
+
+
+def test_ontogpt_openrouter_model_resolution(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-v1-test-dummy")
+    monkeypatch.delenv("ONTOGPT_MODEL", raising=False)
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+
+    og = OntoGPTExtractor(model="gpt-4o-mini")
+    assert og.is_llm_configured() is True
+    assert og.provider == "openrouter"
+    assert og.model == "openrouter/openai/gpt-4o-mini"
+
+    og_custom = OntoGPTExtractor(model="google/gemini-2.0-flash-001")
+    assert og_custom.model == "openrouter/google/gemini-2.0-flash-001"
+
+    eng = og._get_engine()
+    assert eng.client.custom_llm_provider == "openrouter"
+    assert eng.client.model == "openai/gpt-4o-mini"
+
+
+def test_ontogpt_opencode_provider_configuration(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setenv("OPENCODE_API_KEY", "sk-opencode-test-dummy")
+    monkeypatch.setenv("OPENCODE_API_BASE", "https://opencode.ai/zen/v1")
+    monkeypatch.delenv("ONTOGPT_MODEL", raising=False)
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+
+    og = OntoGPTExtractor(model="opencode/big-pickle")
+    assert og.is_llm_configured() is True
+    assert og.provider == "opencode"
+    assert og.model == "big-pickle"
+    assert og.api_base == "https://opencode.ai/zen/v1"
+
+    eng = og._get_engine()
+    assert eng.client.custom_llm_provider == "openai"
+    assert eng.client.api_base == "https://opencode.ai/zen/v1"
+    assert eng.client.api_key == "sk-opencode-test-dummy"
 
 
 def test_blue_carbon_linkml_schema_compiles_with_ontogpt():
@@ -122,6 +164,14 @@ def test_ontogpt_with_mocked_spires_engine(monkeypatch):
         assert res.status == "success"
         assert res.ecosystems == ["Mangrove"]
         assert res.carbon_pools == ["Soil Organic Carbon"]
+
+    mock_engine.extract_from_text.return_value = {
+        "raw_completion_output": "",
+        "extracted_object": {"ecosystems": []},
+    }
+    with patch.object(og, "_get_engine", return_value=mock_engine):
+        res_empty = og.extract("Mangroves store soil organic carbon.")
+        assert res_empty.status == "empty_response"
 
 
 def test_annotated_sample_evaluation():

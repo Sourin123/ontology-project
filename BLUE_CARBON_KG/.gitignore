@@ -63,6 +63,7 @@ logs/*
 
 # --- ML Model Caches & Checkpoints ---
 .cache/
+.litellm_cache/
 huggingface_cache/
 *.pt
 *.pth

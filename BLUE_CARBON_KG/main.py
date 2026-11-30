@@ -484,6 +484,11 @@ def run_extraction(
                         ontogpt_payload = og_res.model_dump()
                         if og_res.status == "success":
                             stats["ontogpt_extractions"] += 1
+                            all_entities.extend(
+                                ontogpt_extractor.to_entity_dicts(
+                                    og_res, section="ontogpt_spires", source_doi=doi
+                                )
+                            )
 
                 val_report = validator.validate_extraction_batch(
                     all_entities, all_relations, all_measurements
